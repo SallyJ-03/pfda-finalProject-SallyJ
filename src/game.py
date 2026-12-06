@@ -12,6 +12,8 @@ def set_game():
     # reset stage
     # reset player
     # reset battle
-    pass
+    stage = 0
+    player = Player()
+    battle = Battle(player, stage)
 
 # turn in action func
