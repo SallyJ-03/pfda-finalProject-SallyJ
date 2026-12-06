@@ -50,7 +50,7 @@ def main():
     pygame.display.set_caption("Turn-based RPG")
 
     player = entity.Player()
-    stage = 4
+    stage = 0
     battle = Battle(player, stage)
     screen_state = 'GAME'
 

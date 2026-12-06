@@ -50,8 +50,10 @@ class Battle:
         move_damage = 50.0
         if move == 1:
             move_damage = 70.0
+
+        rand_mult = random.uniform(0.9, 1.1)
         
-        dmg = int((2.0 * (float(attack) / float(defense)) * move_damage) / 10)
+        dmg = int(rand_mult * (2.0 * (float(attack) / float(defense)) * move_damage) / 10)
         if dmg <= 0:
             dmg = 1
         return dmg
