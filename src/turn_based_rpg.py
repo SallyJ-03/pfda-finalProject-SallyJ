@@ -66,12 +66,17 @@ def main():
     player_sheet = animated_sprite.Spritesheet(player_sheet_img)
 
     animation_list = []
-    animation_steps = 4
+    animation_steps = [4, 10, 13, 9, 7, 10]
+    action = 3
     last_update = pygame.time.get_ticks()
-    animation_cooldown = 250
+    animation_cooldown = 100
     frame = 0
-    for x in range(animation_steps):
-        animation_list.append(player_sheet.get_image(x, 16, 16, 10, 'WHITE'))
+   
+    for animation in animation_steps:
+        temp_img_list = []
+        for x in range(animation):
+            temp_img_list.append(player_sheet.get_image(x, action, 16, 16, 10, 'WHITE'))
+        animation_list.append(temp_img_list)
 
     
     while True:
@@ -97,9 +102,9 @@ def main():
             if current_time - last_update >= animation_cooldown:
                 frame += 1
                 last_update = current_time
-                if frame >= len(animation_list):
+                if frame >= len(animation_list[action]):
                     frame = 0
-            screen.blit(animation_list[frame], (100, 200))
+            screen.blit(animation_list[action][frame], (100, 200))
 
             battle.dodge_timer.update()
             player.update(battle.player)
