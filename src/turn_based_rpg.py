@@ -106,7 +106,7 @@ def main():
             enemy_hp_bar.update(screen, battle.enemy.health)
 
             draw_text(f"items left: {player.item_count}", 0, 365, screen)
-            draw_text(f"stage {stage}", 475, 10, screen)
+            draw_text(f"stage {stage + 1}", 475, 10, screen)
 
             battle_start_timer.update()
 
@@ -141,6 +141,7 @@ def main():
                         location = 'ENEMY'
                         if player.move == 2:
                             location = 'PLAYER'
+                            enemy_anim.finished = True
                         else:
                             enemy_anim.play_anim(4)
                         text_particles.add(battle.damage, location, player.move)
