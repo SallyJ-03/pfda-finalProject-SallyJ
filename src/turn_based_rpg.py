@@ -175,6 +175,7 @@ def main():
                 player = entity.Player()
                 stage = 0
                 battle = Battle(player, stage)
+                enemy_hp_bar.max_hp = battle.enemy.max_health
                 screen_state = 'GAME'
 
         elif screen_state == 'GAME_WIN':
@@ -184,7 +185,8 @@ def main():
                 player = entity.Player()
                 stage = 0
                 battle = Battle(player, stage)
-                screen_state = 'GAME'                
+                enemy_hp_bar.max_hp = battle.enemy.max_health
+                screen_state = 'GAME'
 
         elif screen_state == 'MENU':
             screen.blit(menu_background)

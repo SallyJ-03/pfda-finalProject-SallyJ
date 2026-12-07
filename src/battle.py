@@ -21,7 +21,7 @@ class Battle:
                 self.enemy = entity.Enemy(max_health=150, attack=35, defense=35, difficulty=stage)
         self.player = player
         self.turn_count = 0
-        self.dodge_timer = Timer(500)
+        self.dodge_timer = Timer(750 - (self.enemy.difficulty * 100))
         self.in_action = False
 
         self.damage = 0
