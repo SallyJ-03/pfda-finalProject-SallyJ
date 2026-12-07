@@ -108,7 +108,15 @@ def main():
             draw_text(f"items left: {player.item_count}", 0, 365, screen)
             draw_text(f"stage {stage}", 475, 10, screen)
 
-            if player.health <= 0:
+            battle_start_timer.update()
+
+            if battle_begin or battle_start_timer.active:
+                battle_begin = False
+                if not battle_start_timer.active:
+                    text_particles.add(f"Stage {stage + 1}", size=100, move=False, start_time=1000)
+                    battle_start_timer.activate()
+
+            elif player.health <= 0:
                 screen_state = 'GAME_OVER'
                 battle.in_action = False
             elif battle.enemy.health <= 0:
@@ -120,6 +128,7 @@ def main():
                     else:
                         battle = Battle(player, stage)
                         enemy_hp_bar.max_hp = battle.enemy.max_health
+                        battle_begin = True
                     battle.in_action = False
 
             elif battle.dodge_timer.active:
