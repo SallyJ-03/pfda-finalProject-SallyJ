@@ -63,7 +63,9 @@ def main():
     text_particles = Text_Particle()
 
     player_sheet = pygame.image.load('ui_img/player_sheet_temp.png').convert_alpha()
-    player_anim = animated_sprite.Animation(player_sheet, [4, 10, 13, 9, 7, 10])
+    player_anim = animated_sprite.Animation(player_sheet, [4, 10, 13, 9, 7, 10, 6])
+    enemy_sheet = pygame.image.load('ui_img/enemy_sheet_temp.png').convert_alpha()
+    enemy_anim = animated_sprite.Animation(enemy_sheet, [4, 5, 9, 12, 6, 5])
 
     
     while True:
@@ -76,6 +78,11 @@ def main():
                     battle.in_action = False
                     battle.dodge_timer.deactivate()
                     text_particles.add("DODGED", 'PLAYER')
+                    player_anim.play_anim(6)
+                    if battle.enemy.move == 0:
+                        enemy_anim.play_anim(2)
+                    else:
+                        enemy_anim.play_anim(3)
 
         text_particles.update(dt)
 
@@ -97,13 +104,15 @@ def main():
                 screen_state = 'GAME_OVER'
                 battle.in_action = False
             elif battle.enemy.health <= 0:
-                stage += 1
-                if stage > 4:
-                    screen_state = 'GAME_WIN'
-                else:
-                    battle = Battle(player, stage)
-                    enemy_hp_bar.max_hp = battle.enemy.max_health
-                battle.in_action = False
+                enemy_anim.play_anim(5)
+                if enemy_anim.finished:
+                    stage += 1
+                    if stage > 4:
+                        screen_state = 'GAME_WIN'
+                    else:
+                        battle = Battle(player, stage)
+                        enemy_hp_bar.max_hp = battle.enemy.max_health
+                    battle.in_action = False
 
             elif battle.dodge_timer.active:
                 # dodge animation
@@ -111,37 +120,53 @@ def main():
 
             elif battle.in_action:
                 if battle.turn_count == 0:
-                    battle.execute_turn('PLAYER')
-                    location = 'ENEMY'
-                    if player.move == 2:
-                        location = 'PLAYER'
-                    text_particles.add(battle.damage, location, player.move)
+                    if player_anim.finished:
+                        battle.execute_turn('PLAYER')
+                        location = 'ENEMY'
+                        if player.move == 2:
+                            location = 'PLAYER'
+                        else:
+                            enemy_anim.play_anim(4)
+                        text_particles.add(battle.damage, location, player.move)
                 elif battle.turn_count == 1:
-                    battle.start_dodge_timer()
+                    if enemy_anim.finished:
+                        enemy_anim.play_anim(1)
+                        if enemy_anim.finished:
+                            battle.start_dodge_timer()
                 else:
-                    battle.execute_turn('ENEMY')
-                    text_particles.add(battle.damage, 'PLAYER', battle.enemy.move)
+                    if battle.enemy.move == 0:
+                        enemy_anim.play_anim(2)
+                    else:
+                        enemy_anim.play_anim(3)
+                    
+                    if enemy_anim.finished:
+                        battle.execute_turn('ENEMY')
+                        text_particles.add(battle.damage, 'PLAYER', battle.enemy.move)
+                        player_anim.play_anim(4)
 
             elif fight_button.draw(screen):
                 battle.set_up_turns(player_move=0)
-                player_anim.play_anim(1, False)
+                player_anim.play_anim(1)
             elif heavy_button.draw(screen):
                 battle.set_up_turns(player_move=1)
-                player_anim.play_anim(2, False)
+                player_anim.play_anim(2)
             elif item_button.draw(screen):
                 if player.item_count <= 0:
                     print("no more items")
                     battle.in_action = False
                 else:
                     battle.set_up_turns(player_move=2)
-                    player_anim.play_anim(3, False)
+                    player_anim.play_anim(3)
             elif menu_button.draw(screen):
                 screen_state = 'MENU'
 
-            elif player_anim.finished:
+            if player_anim.finished:
                 player_anim.play_anim(0, True)
+            if enemy_anim.action != 1 and enemy_anim.finished:
+                enemy_anim.play_anim(0, True)
 
             player_anim.update_anim(dt, screen, (100, 200))
+            enemy_anim.update_anim(dt, screen, (800, 200))
             text_particles.draw(screen)
 
 

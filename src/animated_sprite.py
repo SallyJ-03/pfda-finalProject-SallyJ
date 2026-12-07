@@ -32,13 +32,13 @@ class Animation:
         for animation in anim_steps:
             temp_list = []
             for idx in range(animation):
-                temp_list.append(self.get_image(idx, action, 16, 16, 10, 'WHITE'))
+                temp_list.append(self.get_image(idx, action, 16, 16, 10, (20, 20, 20)))
             anim_list.append(temp_list)
             action += 1
 
         return anim_list
 
-    def play_anim(self, action, repeat):
+    def play_anim(self, action, repeat=False):
         if self.action != action:
             self.action = action
             self.finished = False
@@ -59,7 +59,7 @@ class Animation:
                 if self.repeat:
                     self.current_frame = 0
                 else:
-                    self.current_frame -= 1
+                    self.current_frame = len(self.master_list[self.action]) - 1
                     self.finished = True
 
         self.draw_frame(surface, pos)
