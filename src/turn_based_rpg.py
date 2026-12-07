@@ -62,21 +62,8 @@ def main():
 
     text_particles = Text_Particle()
 
-    player_sheet_img = pygame.image.load('ui_img/player_sheet_temp.png').convert_alpha()
-    player_sheet = animated_sprite.Spritesheet(player_sheet_img)
-
-    animation_list = []
-    animation_steps = [4, 10, 13, 9, 7, 10]
-    action = 3
-    last_update = pygame.time.get_ticks()
-    animation_cooldown = 100
-    frame = 0
-   
-    for animation in animation_steps:
-        temp_img_list = []
-        for x in range(animation):
-            temp_img_list.append(player_sheet.get_image(x, action, 16, 16, 10, 'WHITE'))
-        animation_list.append(temp_img_list)
+    player_sheet = pygame.image.load('ui_img/player_sheet_temp.png').convert_alpha()
+    player_anim = animated_sprite.Animation(player_sheet, [4, 10, 13, 9, 7, 10])
 
     
     while True:
@@ -97,14 +84,6 @@ def main():
         if screen_state == 'GAME':
 
             screen.blit(battle_background)
-
-            current_time = pygame.time.get_ticks()
-            if current_time - last_update >= animation_cooldown:
-                frame += 1
-                last_update = current_time
-                if frame >= len(animation_list[action]):
-                    frame = 0
-            screen.blit(animation_list[action][frame], (100, 200))
 
             battle.dodge_timer.update()
             player.update(battle.player)
@@ -145,15 +124,26 @@ def main():
 
             elif fight_button.draw(screen):
                 battle.set_up_turns(player_move=0)
+                player_anim.play_anim(1, False)
             elif heavy_button.draw(screen):
                 battle.set_up_turns(player_move=1)
+                player_anim.play_anim(2, False)
             elif item_button.draw(screen):
-                battle.set_up_turns(player_move=2)
                 if player.item_count <= 0:
                     print("no more items")
                     battle.in_action = False
+                else:
+                    battle.set_up_turns(player_move=2)
+                    player_anim.play_anim(3, False)
             elif menu_button.draw(screen):
                 screen_state = 'MENU'
+
+            elif player_anim.finished:
+                player_anim.play_anim(0, True)
+
+            player_anim.update_anim(dt, screen, (100, 200))
+            text_particles.draw(screen)
+
 
         elif screen_state == 'GAME_OVER':
             if retry_button.draw(screen):
@@ -180,8 +170,6 @@ def main():
                 pygame.quit()
                 sys.exit()
 
-
-        text_particles.draw(screen)
 
         pygame.display.flip()
         dt = clock.tick(60)
