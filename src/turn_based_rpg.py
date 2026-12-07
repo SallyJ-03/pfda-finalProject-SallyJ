@@ -7,6 +7,7 @@ import pygame
 from ui_comp import Button, Health_Bar
 from battle import Battle
 from text_particle import Text_Particle
+from timer import Timer
 import entity
 import animated_sprite
 
@@ -34,6 +35,8 @@ def main():
 
     player = entity.Player()
     stage = 0
+    battle_begin = True
+    battle_start_timer = Timer(1000)
     battle = Battle(player, stage)
     screen_state = 'GAME'
 
@@ -74,15 +77,20 @@ def main():
                 pygame.quit()
                 sys.exit()
             if event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_SPACE and battle.dodge_timer.active:
-                    battle.in_action = False
-                    battle.dodge_timer.deactivate()
-                    text_particles.add("DODGED", 'PLAYER')
-                    player_anim.play_anim(6)
+                if event.key == pygame.K_SPACE and battle.turn_count > 0 and battle.turn_count < 3:
                     if battle.enemy.move == 0:
                         enemy_anim.play_anim(2)
-                    else:
+                    elif battle.enemy.move == 1:
                         enemy_anim.play_anim(3)
+
+                    if battle.can_dodge:
+                        battle.in_action = False
+                        battle.dodge_timer.deactivate()
+                        text_particles.add("DODGED", 'PLAYER')
+                        player_anim.play_anim(6)
+                    else:
+                        battle.turn_count = 2
+                        
 
         text_particles.update(dt)
 
@@ -115,7 +123,6 @@ def main():
                     battle.in_action = False
 
             elif battle.dodge_timer.active:
-                # dodge animation
                 pass
 
             elif battle.in_action:
@@ -133,7 +140,9 @@ def main():
                         enemy_anim.play_anim(1)
                         if enemy_anim.finished:
                             battle.start_dodge_timer()
+                            battle.can_dodge = True
                 else:
+                    battle.can_dodge = False
                     if battle.enemy.move == 0:
                         enemy_anim.play_anim(2)
                     else:

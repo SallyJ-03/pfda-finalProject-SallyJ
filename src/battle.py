@@ -20,9 +20,10 @@ class Battle:
             case 4:
                 self.enemy = entity.Enemy(max_health=150, attack=35, defense=35, difficulty=stage)
         self.player = player
-        self.turn_count = 0
+        self.turn_count = -1
         self.dodge_timer = Timer(750 - (self.enemy.difficulty * 100))
         self.in_action = False
+        self.can_dodge = False
 
         self.damage = 0
         self.heal_value = 20
@@ -76,8 +77,8 @@ class Battle:
         self.in_action = True
 
     def execute_turn(self, turn):
+        self.turn_count += 1
         if turn == 'PLAYER':
-            self.turn_count += 1
             if self.player.move == 2:
                 before_heal = self.player.health
                 self._use_item_()
@@ -89,7 +90,6 @@ class Battle:
                 self.enemy.health -= self.damage
                 
         elif turn == 'ENEMY':
-            self.turn_count = 0
             self.damage = self._calculate_damage_(self.enemy.attack, self.player.defense, self.enemy.move)
             if self.damage > self.player.health:
                 self.damage = self.player.health
