@@ -8,10 +8,13 @@ from ui_comp import Button, Health_Bar
 from battle import Battle
 from text_particle import Text_Particle
 import entity
+import animated_sprite
 
 
 WIDTH = 1080
 HEIGHT = 720
+
+
 
 
 def draw_text(text, x, y, surface, scale=1):
@@ -59,6 +62,17 @@ def main():
 
     text_particles = Text_Particle()
 
+    player_sheet_img = pygame.image.load('ui_img/player_sheet_temp.png').convert_alpha()
+    player_sheet = animated_sprite.Spritesheet(player_sheet_img)
+
+    animation_list = []
+    animation_steps = 4
+    last_update = pygame.time.get_ticks()
+    animation_cooldown = 250
+    frame = 0
+    for x in range(animation_steps):
+        animation_list.append(player_sheet.get_image(x, 16, 16, 10, 'WHITE'))
+
     
     while True:
         for event in pygame.event.get():
@@ -78,6 +92,14 @@ def main():
         if screen_state == 'GAME':
 
             screen.blit(battle_background)
+
+            current_time = pygame.time.get_ticks()
+            if current_time - last_update >= animation_cooldown:
+                frame += 1
+                last_update = current_time
+                if frame >= len(animation_list):
+                    frame = 0
+            screen.blit(animation_list[frame], (100, 200))
 
             battle.dodge_timer.update()
             player.update(battle.player)
