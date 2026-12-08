@@ -30,7 +30,7 @@ There was no artistic direction for the project until I started working on the f
 Pixel art was used for the characters, since it was easier to animate.
 
 ## Areas of Improvement
-There are a few bugs I've found that I just did not have the time to fix, like how the enemy's energy bar occasionally changes as a new enemy enters.
+There are a few bugs I've found that I just did not have the time to fix, like the enemy's energy bar.
 Character sprites were planned to change, but there was not enough time to create the final versions.
 There was a vague idea of making a simple dialogue system to keep track of the battle, but it was not implemented in the end.
 The overall balancing of the game may need work.

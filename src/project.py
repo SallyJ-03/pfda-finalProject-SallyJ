@@ -101,12 +101,14 @@ def main():
                         animations[1].play_anim(3)
 
                     if battle.can_dodge:
+                        battle.can_dodge = False
                         battle.in_action = False
+                        battle.turn_count = -1
                         battle.dodge_timer.deactivate()
                         text_particles.add("DODGED", 'PLAYER')
                         animations[0].play_anim(6)
                         if battle.enemy.move == 1:
-                            battle.enemy.energy -= 9
+                            battle.enemy.energy -= 10
                     else:
                         battle.turn_count = 2
                         
@@ -126,8 +128,8 @@ def main():
             ui_bars[2].update(screen, battle.enemy.health)
             ui_bars[3].update(screen, battle.enemy.energy)
 
-            draw_text(f"items left: {player.item_count}", 9, 365, screen)
-            draw_text(f"stage {stage + 1}", 480, 9, screen)
+            draw_text(f"items left: {player.item_count}", 10, 365, screen)
+            draw_text(f"stage {stage + 1}", 480, 10, screen)
 
             battle_start_timer.update()
 
@@ -221,11 +223,6 @@ def main():
             ui_buttons[9].rect.topleft = (330, 370)
             draw_text("YOU DIED", 330, 100, screen, 2.5)
             if ui_buttons[9].draw(screen):
-                player = entity.Player()
-                stage = 0
-                battle = Battle(player, stage)
-                ui_bars[2].max_hp = battle.enemy.max_health
-                ui_bars[3].max_hp = battle.enemy.max_energy
                 screen_state = 'MAIN'
 
 
@@ -234,11 +231,6 @@ def main():
             ui_buttons[9].rect.topleft = (330, 370)
             draw_text("YOU WIN", 340, 100, screen, 2.5)
             if ui_buttons[9].draw(screen):
-                player = entity.Player()
-                stage = 0
-                battle = Battle(player, stage)
-                ui_bars[2].max_hp = battle.enemy.max_health
-                ui_bars[3].max_hp = battle.enemy.max_energy
                 screen_state = 'MAIN'
 
 
