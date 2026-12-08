@@ -12,13 +12,13 @@ class Battle:
             case 0:
                 self.enemy = entity.Enemy()
             case 1:
-                self.enemy = entity.Enemy(max_health=75, attack=20, defense=20, difficulty=stage)
+                self.enemy = entity.Enemy(max_health=75, attack=20, defense=20, max_energy=40, difficulty=stage)
             case 2:
-                self.enemy = entity.Enemy(max_health=100, attack=25, defense=25, difficulty=stage)
+                self.enemy = entity.Enemy(max_health=100, attack=25, defense=25, max_energy=50, difficulty=stage)
             case 3:
-                self.enemy = entity.Enemy(max_health=130, attack=30, defense=30, difficulty=stage)
+                self.enemy = entity.Enemy(max_health=130, attack=30, defense=30, max_energy=60, difficulty=stage)
             case 4:
-                self.enemy = entity.Enemy(max_health=150, attack=35, defense=35, difficulty=stage)
+                self.enemy = entity.Enemy(max_health=150, attack=35, defense=35, max_energy=70, difficulty=stage)
         self.player = player
         self.turn_count = -1
         self.dodge_timer = Timer(750 - (self.enemy.difficulty * 100))
@@ -32,6 +32,9 @@ class Battle:
     def _choose_enemy_move_(self, diff: int):
         move_chance = random.randint(1,100)
         move = 0
+        if self.enemy.energy < 10:   
+            return move
+        
         if diff == 0:
             move = random.randint(0,1)
         elif diff == 1:
@@ -88,11 +91,20 @@ class Battle:
                 if self.damage > self.enemy.health:
                     self.damage = self.enemy.health
                 self.enemy.health -= self.damage
+                if self.player.move == 1:
+                    self.player.energy -= 10
+
+            if self.player.move != 1 and self.player.energy != self.player.max_energy:
+                self.player.energy += 5
                 
         elif turn == 'ENEMY':
             self.damage = self._calculate_damage_(self.enemy.attack, self.player.defense, self.enemy.move)
             if self.damage > self.player.health:
                 self.damage = self.player.health
             self.player.health -= self.damage
+            if self.enemy.move == 1:
+                self.enemy.energy -= 10
+            else:
+                self.enemy.energy += 5
             self.in_action = False
             

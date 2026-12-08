@@ -55,6 +55,7 @@ def main():
     quit_button = Button(330, 450, "Quit", scale=0.8)
 
     player_hp_bar = Health_Bar(10, 10, 450, 50, player.max_health)
+    # player_nrg_bar = Health_Bar(10, 30, 400, 10, )
     enemy_hp_bar = Health_Bar(620, 10, 450, 50, battle.enemy.max_health)
 
     text_particles = Text_Particle()
@@ -161,11 +162,15 @@ def main():
                 battle.set_up_turns(player_move=0)
                 player_anim.play_anim(1)
             elif heavy_button.draw(screen):
-                battle.set_up_turns(player_move=1)
-                player_anim.play_anim(2)
+                if player.energy < 10:
+                    text_particles.add("Not enough energy!", 'PLAYER')
+                    battle.in_action = False
+                else:
+                    battle.set_up_turns(player_move=1)
+                    player_anim.play_anim(2)
             elif item_button.draw(screen):
                 if player.item_count <= 0:
-                    print("no more items")
+                    text_particles.add("No items left!", 'PLAYER')
                     battle.in_action = False
                 else:
                     battle.set_up_turns(player_move=2)
