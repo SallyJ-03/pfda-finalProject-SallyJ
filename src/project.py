@@ -66,7 +66,7 @@ def main():
     clock = pygame.time.Clock()
     dt = 0
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
-    pygame.display.set_caption("Turn-based RPG")
+    pygame.display.set_caption("Dungeon RPG")
 
     battle_background = pygame.image.load('ui_img/battle_bkground.png').convert_alpha()
     menu_background = pygame.image.load('ui_img/menu_bkground.png').convert_alpha()
