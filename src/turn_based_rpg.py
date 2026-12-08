@@ -55,8 +55,9 @@ def main():
     quit_button = Button(330, 450, "Quit", scale=0.8)
 
     player_hp_bar = Health_Bar(10, 10, 450, 50, player.max_health)
-    # player_nrg_bar = Health_Bar(10, 30, 400, 10, )
-    enemy_hp_bar = Health_Bar(620, 10, 450, 50, battle.enemy.max_health)
+    player_nrg_bar = Health_Bar(10, 65, 400, 20, player.max_energy)
+    enemy_hp_bar = Health_Bar(620, 10, 450, 50, battle.enemy.max_health, reverse=True)
+    enemy_nrg_bar = Health_Bar(670, 65, 400, 20, battle.enemy.max_energy, (250, 250, 50), reverse=True)
 
     text_particles = Text_Particle()
 
@@ -98,7 +99,9 @@ def main():
             battle.dodge_timer.update()
             player.update(battle.player)
             player_hp_bar.update(screen, player.health)
+            player_nrg_bar.update(screen, player.energy)
             enemy_hp_bar.update(screen, battle.enemy.health)
+            enemy_nrg_bar.update(screen, battle.enemy.energy)
 
             draw_text(f"items left: {player.item_count}", 0, 365, screen)
             draw_text(f"stage {stage + 1}", 475, 10, screen)
@@ -123,6 +126,7 @@ def main():
                     else:
                         battle = Battle(player, stage)
                         enemy_hp_bar.max_hp = battle.enemy.max_health
+                        enemy_nrg_bar.max_hp = battle.enemy.max_energy
                         battle_begin = True
                     battle.in_action = False
 
@@ -194,6 +198,7 @@ def main():
                 stage = 0
                 battle = Battle(player, stage)
                 enemy_hp_bar.max_hp = battle.enemy.max_health
+                enemy_nrg_bar.max_hp = battle.enemy.max_energy
                 screen_state = 'GAME'
 
         elif screen_state == 'GAME_WIN':
@@ -204,6 +209,7 @@ def main():
                 stage = 0
                 battle = Battle(player, stage)
                 enemy_hp_bar.max_hp = battle.enemy.max_health
+                enemy_nrg_bar.max_hp = battle.enemy.max_energy
                 screen_state = 'GAME'
 
         elif screen_state == 'MENU':

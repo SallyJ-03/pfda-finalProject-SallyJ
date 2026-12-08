@@ -38,7 +38,7 @@ class Button:
 
 class Health_Bar:
 
-    def __init__(self, x, y, w, h, max_hp, color='green'):
+    def __init__(self, x, y, w, h, max_hp, color='green', reverse=False):
         self.x = x
         self.y = y
         self.w = w
@@ -46,11 +46,15 @@ class Health_Bar:
         self.hp = max_hp
         self.max_hp = max_hp
         self.color = color
+        self.reverse = reverse
 
     def draw(self, surface):
         ratio = self.hp / self.max_hp
         pygame.draw.rect(surface, color=(30, 30, 30), rect=(self.x, self.y, self.w, self.h))
-        pygame.draw.rect(surface, color=self.color, rect=(self.x, self.y, self.w * ratio, self.h))
+        x_pos = self.x
+        if self.reverse:
+            x_pos = self.x + (self.w - self.w * ratio)
+        pygame.draw.rect(surface, color=self.color, rect=(x_pos, self.y, self.w * ratio, self.h))
 
     def update(self, surface, new_hp):
         self.hp = new_hp
