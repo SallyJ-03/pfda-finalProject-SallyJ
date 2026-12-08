@@ -18,11 +18,10 @@ HEIGHT = 720
 
 
 
-def draw_text(text, x, y, surface, scale=1):
+def draw_text(text, x, y, surface, scale=1, color=(255, 255, 255)):
     font = pygame.font.SysFont('arialblack', int(30*scale))
-    TEXT_COL = (0, 0, 0)
 
-    img = font.render(text, True, TEXT_COL)
+    img = font.render(text, True, color)
     surface.blit(img, (x, y))
 
 
@@ -40,25 +39,20 @@ def main():
     battle = Battle(player, stage)
     screen_state = 'GAME'
 
-    battle_background = pygame.image.load('ui_img/battle_bkground_temp.png').convert_alpha()
-    menu_background = pygame.image.load('ui_img/menu_bkground_temp.png').convert_alpha()
+    battle_background = pygame.image.load('ui_img/battle_bkground.png').convert_alpha()
+    menu_background = pygame.image.load('ui_img/menu_bkground.png').convert_alpha()
 
-    fight_button_img = pygame.image.load('ui_img/fight_button_temp.png').convert_alpha()
-    fight_button = Button(10, 474, fight_button_img,scale=1)
-    heavy_button_img = pygame.image.load('ui_img/heavy_att_button_temp.png').convert_alpha()
-    heavy_button = Button(10, 597, heavy_button_img, scale=1)
-    item_button_img = pygame.image.load('ui_img/item_button_temp.png').convert_alpha()
-    item_button = Button(561, 474, item_button_img,scale=1)
-    menu_button_img = pygame.image.load('ui_img/menu_button_temp.png').convert_alpha()
-    menu_button = Button(561, 597, menu_button_img, scale=1)
+    fight_button = Button(20, 440, "Fight",scale=1)
+    heavy_button = Button(20, 570, "Heavy", scale=1)
+    item_button = Button(540, 440, "Item",scale=1)
+    menu_button = Button(540, 570, "Menu", scale=1)
 
-    retry_button_img = pygame.image.load('ui_img/retry_button_temp.png').convert_alpha()
-    retry_button = Button(300, 300, retry_button_img,scale=1)
+    retry_button = Button(300, 300, "Retry",scale=1)
 
-    resume_button_img = pygame.image.load('ui_img/resume_button_temp.png').convert_alpha()
-    resume_button = Button(100, 100, resume_button_img, scale=1)
-    quit_button_img = pygame.image.load('ui_img/quit_button_temp.png').convert_alpha()
-    quit_button = Button(100, 500, quit_button_img, scale=1)
+    resume_button = Button(330, 150, "Resume", scale=0.8)
+    controls_button = Button(330, 300, "Controls", scale=0.8)
+    back_button = Button(330, 550, "Back", scale=0.8)
+    quit_button = Button(330, 450, "Quit", scale=0.8)
 
     player_hp_bar = Health_Bar(10, 10, 450, 50, player.max_health)
     enemy_hp_bar = Health_Bar(620, 10, 450, 50, battle.enemy.max_health)
@@ -68,7 +62,7 @@ def main():
     player_sheet = pygame.image.load('ui_img/player_sheet_temp.png').convert_alpha()
     player_anim = animated_sprite.Animation(player_sheet, [4, 10, 13, 9, 7, 10, 6])
     enemy_sheet = pygame.image.load('ui_img/enemy_sheet_temp.png').convert_alpha()
-    enemy_anim = animated_sprite.Animation(enemy_sheet, [4, 5, 9, 12, 6, 5])
+    enemy_anim = animated_sprite.Animation(enemy_sheet, [4, 4, 9, 12, 6, 5])
 
     
     while True:
@@ -212,9 +206,17 @@ def main():
 
             if resume_button.draw(screen):
                 screen_state = 'GAME'
+            elif controls_button.draw(screen):
+                screen_state = 'CONTROLS'
             elif quit_button.draw(screen):
                 pygame.quit()
                 sys.exit()
+
+        elif screen_state == 'CONTROLS':
+            screen.blit(menu_background)
+            draw_text("Controls:\n\n\nClick buttons to act\n\nPress [SPACE] when enemy\nflashes to dodge attack", 330, 100, screen, scale=0.8)
+            if back_button.draw(screen):
+                screen_state = 'MENU'
 
 
         pygame.display.flip()

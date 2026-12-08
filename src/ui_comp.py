@@ -3,13 +3,16 @@ import pygame
 
 class Button:
 
-    def __init__(self, x, y, image, scale):
-        width = image.get_width()
-        height = image.get_height()
-        self.image = pygame.transform.scale(image, (int(width*scale), int(height*scale)))
+    def __init__(self, x, y, text, scale):
+        self.button_img = pygame.image.load('ui_img/button_box.png').convert_alpha()
+        self.width = self.button_img.get_width()
+        self.height = self.button_img.get_height()
+        
+        self.image = pygame.transform.scale(self.button_img, (int(self.width*scale), int(self.height*scale)))
         self.rect = self.image.get_rect()
         self.rect.topleft = (x, y)
         self.clicked = False
+        self.text = text
 
     def draw(self, surface):
         action = False
@@ -23,7 +26,12 @@ class Button:
         if pygame.mouse.get_pressed()[0] == 0:
             self.clicked = False
 
+        font = pygame.font.SysFont('arialblack', 40)
+        TEXT_COL = (255, 255, 255)
+        txt = font.render(self.text, True, TEXT_COL)        
+
         surface.blit(self.image, (self.rect.x, self.rect.y))
+        surface.blit(txt, (self.rect.x + self.rect.width/2 - txt.get_rect().width/2, self.rect.y + self.rect.height/2 - txt.get_rect().height/2))
 
         return action
 
